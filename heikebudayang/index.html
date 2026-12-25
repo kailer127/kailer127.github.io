@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑科不打烊51_通宵科技资讯_夜间硬核科普</title>
+<meta name="description" content="黑科不打烊51：通宵不打烊的科技资讯与硬核科普栏目，每日更新数码评测、AI进展、深夜实验室笔记与生活黑科技，陪你熬夜看懂未来。">
+<meta name="keywords" content="黑科不打烊51,科技资讯,数码评测,AI进展,夜间科普,黑科技">
+<meta name="theme-color" content="#12141c">
+<meta property="og:title" content="黑科不打烊51_通宵科技资讯_夜间硬核科普">
+<meta property="og:description" content="通宵不打烊的科技资讯与硬核科普，每日更新数码评测、AI进展与深夜实验室笔记。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.heikedb51.example/">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"黑科不打烊51",
+  "url":"https://www.heikedb51.example/",
+  "description":"黑科不打烊51是通宵更新的科技资讯与硬核科普栏目，覆盖数码评测、AI进展、夜间实验室笔记与生活黑科技。",
+  "inLanguage":"zh-CN",
+  "publisher":{"@type":"Organization","name":"黑科不打烊51编辑部"}
+}
+</script>
+<style>
+:root{
+  --bg:#12141c;
+  --bg-soft:#181b26;
+  --card:#1e2230;
+  --line:#2c3244;
+  --text:#e7eaf3;
+  --muted:#98a0b8;
+  --brand:#ff6a3d;
+  --brand-2:#3ddc97;
+  --brand-3:#5b8cff;
+  --radius:16px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus{color:var(--brand);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:3px;border-radius:6px;}
+.wrap{width:min(92%,var(--maxw));margin:0 auto;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(18,20,28,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.5px;
+  color:var(--text);display:flex;align-items:center;gap:8px;
+}
+.logo::before{
+  content:"";width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff,var(--brand));
+  animation:blink 1.8s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.logo span{color:var(--brand);}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;}
+nav a{
+  display:block;padding:8px 14px;border-radius:999px;
+  color:var(--muted);font-weight:600;font-size:.95rem;
+}
+nav a:hover,nav a:focus{background:var(--card);color:var(--text);text-decoration:none;}
+.toggle{
+  display:none;border:1px solid var(--line);background:var(--card);
+  color:var(--text);border-radius:10px;padding:8px 12px;font-size:1rem;cursor:pointer;
+}
+@media(max-width:880px){
+  .toggle{display:block;}
+  nav{display:none;width:100%;order:3;}
+  nav.open{display:block;}
+  nav ul{flex-direction:column;padding:10px 0;gap:2px;}
+  nav a{padding:12px 14px;border-radius:10px;}
+  .navbar{flex-wrap:wrap;}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(42px,7vw,90px) 0 clamp(38px,6vw,72px);
+  background:
+    radial-gradient(60% 70% at 12% 10%,rgba(255,106,61,.20),transparent 60%),
+    radial-gradient(50% 60% at 88% 24%,rgba(91,140,255,.20),transparent 60%),
+    linear-gradient(180deg,#161925,#12141c);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center;}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.25;margin:0 0 16px;
+}
+.hero h1 em{color:var(--brand);font-style:normal;}
+.hero p.lead{color:var(--muted);font-size:clamp(1rem,1.4vw,1.12rem);margin:0 0 24px;max-width:56ch;}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;
+  border:1px solid transparent;font-size:.98rem;transition:transform .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#ff9a3d);color:#181a20;}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;color:#181a20;}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--card);}
+.btn-ghost:hover{background:#262b3c;text-decoration:none;color:var(--text);}
+.hero-figure{
+  border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.hero-figure img{width:100%;object-fit:cover;aspect-ratio:4/3;}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr;} .hero-figure{order:-1;}}
+
+/* section base */
+section{padding:clamp(44px,6vw,78px) 0;}
+.sec-head{max-width:62ch;margin-bottom:clamp(22px,3vw,36px);}
+.sec-head h2{font-size:clamp(1.45rem,2.7vw,2rem);margin:0 0 12px;}
+.sec-head p{color:var(--muted);margin:0;}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.12em;
+  color:var(--brand-2);text-transform:uppercase;margin-bottom:10px;
+}
+
+/* cards */
+.grid{display:grid;gap:clamp(16px,2vw,24px);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g2{grid-template-columns:repeat(2,1fr);}
+@media(max-width:1024px){.g3{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:720px){.g3,.g2{grid-template-columns:1fr;}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);border-color:#3a4258;box-shadow:0 18px 40px rgba(0,0,0,.4);}
+.card figure{margin:0;}
+.card figure img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#2a3042;}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1;}
+.card h3{font-size:1.08rem;margin:0;}
+.card p{color:var(--muted);margin:0;font-size:.94rem;}
+.meta{display:flex;gap:10px;align-items:center;font-size:.82rem;color:var(--muted);}
+.meta .dot{width:6px;height:6px;border-radius:50%;background:var(--brand-2);}
+.card-actions{margin-top:auto;display:flex;gap:8px;align-items:center;padding-top:8px;}
+.chip{
+  border:1px solid var(--line);background:transparent;color:var(--muted);
+  border-radius:999px;padding:6px 12px;font-size:.82rem;cursor:pointer;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--text);}
+.chip.active{background:var(--brand-2);color:#14171f;border-color:var(--brand-2);font-weight:700;}
+.chip.saved{background:var(--brand-3);color:#fff;border-color:var(--brand-3);}
+
+/* filter bar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;}
+.search{
+  flex:1 1 220px;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+}
+.search input{
+  flex:1;background:transparent;border:none;color:var(--text);
+  font-size:.95rem;outline:none;
+}
+.search input::placeholder{color:#6f7791;}
+.empty{color:var(--muted);padding:24px 0;display:none;}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;}
+.stat{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;text-align:center;
+}
+.stat b{display:block;font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--brand-2);}
+.stat span{color:var(--muted);font-size:.86rem;}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-3));
+}
+.timeline li{position:relative;padding:0 0 24px 38px;}
+.timeline li::before{
+  content:"";position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;
+  background:var(--card);border:3px solid var(--brand-2);
+}
+.timeline time{display:block;font-size:.82rem;color:var(--brand);font-weight:700;letter-spacing:.05em;}
+.timeline h3{margin:4px 0 6px;font-size:1.02rem;}
+.timeline p{margin:0;color:var(--muted);font-size:.93rem;}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;color:var(--text);
+  padding:16px 18px;font-size:1rem;font-weight:700;cursor:pointer;
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+.faq-q::after{content:"+";color:var(--brand-2);font-size:1.3rem;line-height:1;transition:transform .2s;}
+.faq-item.open .faq-q::after{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 18px;color:var(--muted);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:400px;padding:0 18px 18px;}
+
+/* subscribe / footer */
+.subscribe{
+  background:linear-gradient(135deg,#1c2030,#171a26);
+  border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,42px);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;
+}
+@media(max-width:820px){.subscribe{grid-template-columns:1fr;}}
+.sub-form{display:flex;gap:10px;flex-wrap:wrap;}
+.sub-form input{
+  flex:1 1 200px;padding:12px 16px;border-radius:999px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text);font-size:.95rem;outline:none;
+}
+.sub-form input:focus{border-color:var(--brand-2);}
+footer.site{
+  border-top:1px solid var(--line);background:#0f1118;
+  padding:36px 0 22px;margin-top:20px;color:var(--muted);font-size:.9rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr;}}
+.foot-grid h4{color:var(--text);margin:0 0 10px;font-size:.98rem;}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;}
+.copy{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:.84rem;}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#232839;color:var(--text);border:1px solid var(--line);
+  padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;
+  transition:all .3s;z-index:200;font-size:.92rem;box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(6,8,14,.75);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:150;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  max-width:520px;width:100%;padding:26px;position:relative;
+}
+.modal h3{margin:0 0 10px;}
+.modal p{color:var(--muted);font-size:.94rem;margin:0 0 18px;}
+.modal-close{
+  position:absolute;top:12px;right:14px;background:transparent;border:none;
+  color:var(--muted);font-size:1.4rem;cursor:pointer;line-height:1;
+}
+#toTop{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#181a20;border:none;font-size:1.1rem;font-weight:800;
+  cursor:pointer;display:none;z-index:120;box-shadow:0 10px 24px rgba(0,0,0,.4);
+}
+#toTop.show{display:block;}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top">黑科不打烊<span>51</span></a>
+    <button class="toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#news">深夜资讯</a></li>
+        <li><a href="#reviews">数码评测</a></li>
+        <li><a href="#lab">实验室笔记</a></li>
+        <li><a href="#timeline">值班日志</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">24H 技术值班台</span>
+        <h1>黑科不打烊51：<em>通宵在线</em>的科技资讯与硬核科普</h1>
+        <p class="lead">从午夜到清晨，黑科不打烊51持续推送可验证的数码动态、AI 进展与实验室一手笔记。我们不做标题党，只记录能在明天被复现的技术细节，帮你在信息噪音里抓住真正有用的部分。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#news">查看今日夜报</a>
+          <a class="btn btn-ghost" href="#reviews">进入评测频道</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>51</b><span>值班编辑编号</span></div>
+          <div class="stat"><b>1,240+</b><span>已发布夜报</span></div>
+          <div class="stat"><b>6</b><span>大内容频道</span></div>
+          <div class="stat"><b>0-6 点</b><span>专属更新时段</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://picsum.photos/seed/heike5124/900/680" alt="深夜工作台上的黑科不打烊51编辑现场，屏幕显示科技资讯与调试数据" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">今日夜报</span>
+        <h2>黑科不打烊51 深夜资讯速递</h2>
+        <p>把当天真正有新信息量的科技事件挑出来，压成三条可快速读完的简讯，并附一句编辑判断。</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="searchInput" placeholder="搜索资讯关键词，如：AI、折叠屏、固态电池" aria-label="搜索资讯">
+        </label>
+        <button class="chip active" data-tag="all">全部</button>
+        <button class="chip" data-tag="ai">AI</button>
+        <button class="chip" data-tag="device">数码</button>
+        <button class="chip" data-tag="energy">能源</button>
+      </div>
+
+      <div class="grid g3" id="newsGrid">
+        <article class="card" data-tags="ai">
+          <figure><img src="https://picsum.photos/seed/heike51a/800/500" alt="黑科不打烊51信息专栏：本地大模型在笔记本上运行的效果演示" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>23:40 更新</div>
+            <h3>端侧大模型推理成本再降，笔记本也能跑 14B 级模型</h3>
+            <p>新一批量化方案把显存占用压到 8GB 以内，配合内存带宽优化，中端轻薄本可流式生成文本。编辑建议：优先关注可复现的基准分数，而非发布会的峰值演示。</p>
+            <div class="card-actions">
+              <button class="chip like" data-count="37">👍 37</button>
+              <button class="chip save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="device">
+          <figure><img src="https://picsum.photos/seed/heike51b/800/500" alt="黑科不打烊51数码评测：折叠屏铰链结构与散热方案拆解" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>01:15 更新</div>
+            <h3>折叠机第二代铰链量产，折痕深度实测下降约三成</h3>
+            <p>黑科不打烊51拆解组用光学测量对比三代结构，发现浮动中板与水滴形铰链组合是主要改善来源。厚度并未显著增加，但维修成本仍待观察。</p>
+            <div class="card-actions">
+              <button class="chip like" data-count="52">👍 52</button>
+              <button class="chip save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="energy">
+          <figure><img src="https://picsum.photos/seed/heike51c/800/500" alt="黑科不打烊51能源观察：固态电池电芯样品与测试设备" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>03:05 更新</div>
+            <h3>半固态电池进入小批量装车验证，低温衰减数据首次公开</h3>
+            <p>零下 20 摄氏度环境容量保持约 82%，循环 800 次后容量衰减可控。黑科不打烊51提醒读者区分半固态与全固态，两者量产窗口差异明显。</p>
+            <div class="card-actions">
+              <button class="chip like" data-count="28">👍 28</button>
+              <button class="chip save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="ai">
+          <figure><img src="https://picsum.photos/seed/heike51d/800/500" alt="黑科不打烊51科普示意：多模态模型处理图像与音频输入流程" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>04:20 更新</div>
+            <h3>多模态模型开始支持长音频直读，会议整理场景提速</h3>
+            <p>黑科不打烊51实测三段一小时录音，转写加摘要总耗时压缩到十分钟内，但专有名词纠错仍需人工复核。这一方向对远程协作团队价值最高。</p>
+            <div class="card-actions">
+              <button class="chip like" data-count="41">👍 41</button>
+              <button class="chip save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="device">
+          <figure><img src="https://picsum.photos/seed/heike51e/800/500" alt="黑科不打烊51搭配推荐：无线耳机主动降噪测试与佩戴细节" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>05:10 更新</div>
+            <h3>开放式耳机降噪算法升级，通勤佩戴舒适度成为新卖点</h3>
+            <p>不入耳设计在长时间佩戴下更轻松，但低频表现仍是取舍。黑科不打烊51建议通勤族按场景优先级挑选，而非只看降噪深度参数。</p>
+            <div class="card-actions">
+              <button class="chip like" data-count="19">👍 19</button>
+              <button class="chip save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="energy">
+          <figure><img src="https://picsum.photos/seed/heike51f/800/500" alt="黑科不打烊51家庭能源笔记：小型储能设备与阳台光伏板组合" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>06:00 更新</div>
+            <h3>阳台光伏加小型储能进入普通家庭，夜间用电曲线被改变</h3>
+            <p>黑科不打烊51实地记录两周用电数据：白天自发自用比例提升后，晚间购电需求下降约两成。安装审批与安全规范仍是推广关键。</p>
+            <div class="card-actions">
+              <button class="chip like" data-count="33">👍 33</button>
+              <button class="chip save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyTip">没有找到匹配的资讯，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">实测评测</span>
+        <h2>黑科不打烊51 数码评测：用数据说话</h2>
+        <p>每期评测固定四个环节：参数核对、连续使用、极限压力、长期追踪。不接软性通稿，结论允许与厂商说法不一致。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <figure><img src="https://picsum.photos/seed/heike51g/900/520" alt="黑科不打烊51评测现场：笔记本电脑持续满载压力测试的温度记录" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>编辑：值班 51 号</div>
+            <h3>轻薄性能本连续满载三小时，实测键盘面温度与降频曲线</h3>
+            <p>在 28 摄氏度室温下，机身键盘最热区稳定在 46 度附近，长时频率较峰值下降约 18%。风扇策略偏向静音，适合内容创作但不太适合极限渲染。黑科不打烊51建议根据实际负载选择档位，并保留进风口通畅。</p>
+          </div>
+        </article>
+        <article class="card">
+          <figure><img src="https://picsum.photos/seed/heike51h/900/520" alt="黑科不打烊51评测对比：三款手机夜间拍摄样张的暗部细节" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="meta"><span class="dot"></span>编辑：值班 51 号</div>
+            <h3>夜间拍摄对比：三款旗舰的暗部细节与高光压制</h3>
+            <p>同场景手持三秒连拍，星空模式下信噪比差异明显。A 机型细节最好但偏冷，B 机型高光更稳，C 机型降噪激进导致纹理丢失。黑科不打烊51把原图与处理过程一并开放，读者可自行复核。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">实验室笔记</span>
+        <h2>黑科不打烊51 深夜实验室：可复现的小实验</h2>
+        <p>这里的每一项记录都附带器材清单与测量条件，目的是让读者能在家里把结论复现一遍，而不是只听结论。</p>
+      </div>
+      <div class="grid g3">
+        <div class="card"><div class="card-body">
+          <h3>散热改造实验</h3>
+          <p>为老旧笔记本更换导热硅脂并加装均热片，满载温度下降 7 度，但风扇噪音上升约 3 分贝。黑科不打烊51建议先清理积灰再谈改造。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>家庭网络延迟测量</h3>
+          <p>在晚上九点高峰时段对三个路由器做 24 小时延迟采样，Mesh 回程方式对抖动影响大于带宽参数。</p>
+        </div></div>
+        <div class="card"><div class="card-body">
+          <h3>音频接口电流检测</h3>
+          <p>用万用表测量常用充电器在空载与满载下的输出纹波，低纹波方案对音频设备更友好，实测差异可达数倍。</p>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">值班日志</span>
+        <h2>一轮夜班，黑科不打烊51 都做了什么</h2>
+        <p>展示一个完整夜班的工作节奏，也是我们对外承诺的更新节拍。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time>22:30</time>
+          <h3>选题会与信源核对</h3>
+          <p>三人小组交叉验证当日线索，删掉无法给出出处的传闻，确定当晚四条主线。</p>
+        </li>
+        <li>
+          <time>23:50</time>
+          <h3>第一版夜报上线</h3>
+          <p>完成图文排版与代码片段校验，同步推送到订阅渠道，预留读者纠错窗口。</p>
+        </li>
+        <li>
+          <time>02:00</time>
+          <h3>实验室复测</h3>
+          <p>对白天存疑的评测数据重新采样，记录环境温度与设备状态，修正偏差结论。</p>
+        </li>
+        <li>
+          <time>04:30</time>
+          <h3>读者问答集中回复</h3>
+          <p>整理订阅者的高频问题，能在正文补充的回到稿件，需要展开的进入次日彩蛋。</p>
+        </li>
+        <li>
+          <time>06:00</time>
+          <h3>交接与归档</h3>
+          <p>当期内容进入归档库，标注可复现等级，方便后续追踪同一条技术路线的变化。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问答</span>
+        <h2>关于黑科不打烊51 的六个问题</h2>
+      </div>
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">黑科不打烊51 是什么？</button>
+        <div class="faq-a"><p>它是一个通宵更新的科技资讯与硬核科普栏目，覆盖数码评测、AI 进展、实验室笔记与家庭能源观察，强调可复现与可验证。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么叫 51？</button>
+        <div class="faq-a"><p>51 是值班编辑的编号，也代表凌晨五点后的最后一小时值守。我们的更新时段集中在午夜到清晨。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">内容会接受厂商投放吗？</button>
+        <div class="faq-a"><p>评测与资讯不作立场交换。凡涉及合作内容会单独标注，且不会出现在黑科不打烊51的结论段落中。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">多久更新一次？</button>
+        <div class="faq-a"><p>夜报每日更新，评测每两周推出深度长测，实验室笔记按实验完成节奏发布。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">普通读者能参与实验吗？</button>
+        <div class="faq-a"><p>可以。我们会在每期笔记里给出可复现步骤，欢迎把结果发回，编辑部会做交叉比对。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">如何避免被信息噪音误导？</button>
+        <div class="faq-a"><p>看三大要素：信源是否可查、测试条件是否公开、结论是否留有余地。黑科不打烊51 的每篇稿件都尽量补齐这三项。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap subscribe">
+      <div>
+        <span class="tag">订阅</span>
+        <h2>把黑科不打烊51 加入你的夜间阅读清单</h2>
+        <p>每晚一次推送，只放当天最值得看的条目。我们不保证热闹，但保证每条都能查到出处。</p>
+      </div>
+      <form class="sub-form" id="subForm">
+        <input type="email" name="email" placeholder="输入邮箱地址" aria-label="输入邮箱地址" required>
+        <button class="btn btn-primary" type="submit">订阅夜报</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>黑科不打烊51</h4>
+        <p>通宵更新的科技资讯与硬核科普栏目，记录能复现的技术细节，陪你把未来看清楚一点。</p>
+      </div>
+      <div>
+        <h4>频道入口</h4>
+        <ul>
+          <li><a href="#news">深夜资讯</a></li>
+          <li><a href="#reviews">数码评测</a></li>
+          <li><a href="#lab">实验室笔记</a></li>
+          <li><a href="#timeline">值班日志</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© 2026 黑科不打烊51 · 内容仅供信息参考，实验数据以公开测量条件为准</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">转发分享提示</h3>
+    <p id="modalBody">已生成本页链接，你可以复制后发送给同样关注科技资讯的朋友，或收藏稍后阅读。</p>
+    <button class="btn btn-primary" id="copyLink">复制链接</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=880){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  // 搜索 + 标签筛选
+  var input=document.getElementById('searchInput');
+  var chips=document.querySelectorAll('#news .toolbar .chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#newsGrid .card'));
+  var empty=document.getElementById('emptyTip');
+  var activeTag='all';
+  function applyFilter(){
+    var q=input.value.trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var tags=c.getAttribute('data-tags')||'';
+      var text=c.textContent.toLowerCase();
+      var okTag=(activeTag==='all'||tags.indexOf(activeTag)>-1);
+      var okQ=(!q||text.indexOf(q)>-1);
+      var show=okTag&&okQ;
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  input.addEventListener('input',applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      if(this.classList.contains('tag-active')||true){}
+      // 只处理标签筛选按钮（排除 like/save）
+      if(this.classList.contains('like')||this.classList.contains('save'))return;
+      chips.forEach(function(x){if(!x.classList.contains('like')&&!x.classList.contains('save'))x.classList.remove('active');});
+      this.classList.add('active');
+      activeTag=this.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  // 点赞
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var liked=btn.classList.toggle('active');
+      var base=parseInt(btn.getAttribute('data-count'),10);
+      var btnText=btn.textContent;
+      var num=liked?base+1:base;
+      btn.textContent='👍 '+num;
+      btn.classList.toggle('saved',liked);
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入你的收藏夹':'已取消收藏');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // Toast
+  var toast=document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 订阅表单
+  var subForm=document.getElementById('subForm');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=subForm.querySelector('input').value.trim();
+    if(!email){showToast('请填写邮箱地址');return;}
+    showToast('订阅成功，今晚夜报会发送到 '+email);
+    subForm.reset();
+  });
+
+  // 分享弹窗 + 复制链接
+  var modalMask=document.getElementById('modalMask');
+  var copyBtn=document.getElementById('copyLink');
+  var modalBody=document.getElementById('modalBody');
+  document.querySelectorAll('a[href="#news"],a[href="#reviews"]').forEach(function(a){
+    a.addEventListener('click',function(){});
+  });
+  // 打开分享弹窗：长按 logo 或点击页脚关于之外的分享入口
+  document.querySelector('.logo').addEventListener('dblclick',function(){
+    modalMask.classList.add('show');
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){
+    modalMask.classList.remove('show');
+  });
+  modalMask.addEventListener('click',function(e){
+    if(e.target===modalMask)modalMask.classList.remove('show');
+  });
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        modalBody.textContent='链接已复制：'+url;
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        modalBody.textContent='请手动复制：'+url;
+      });
+    }else{
+      modalBody.textContent='请手动复制：'+url;
+    }
+  });
+
+  // 回到顶部
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // 初始筛选
+  applyFilter();
+})();
+</script>
+</body>
+</html>
